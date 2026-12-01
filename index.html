@@ -296,6 +296,9 @@ label.f:first-child{margin-top:0}
 .tune button.on-ok{background:#1d3a26;border-color:#5fbf7f;color:#8fe0a8}
 .tune button.on-ng{background:#2a2430;border-color:#8a7fa0;color:#c9bfe0}
 .tune .tiny{margin-left:auto}
+.arv{font-size:13px;line-height:1.7}
+.arv .h{font-size:11px;letter-spacing:1px;color:var(--tx3);margin-top:9px}
+.arv .next{font-weight:700;color:var(--gold2)}
 .memoIn{display:flex;gap:8px;align-items:center}
 .memoIn input{flex:1;min-width:0}
 .memoL{margin-top:8px}
@@ -353,6 +356,7 @@ details.more[open]>summary::before{content:'－ '}
 <!-- ========== 今日 ========== -->
 <section class="view on" id="v-today">
   <div id="todayHead"></div>
+  <div id="autoRev"></div>
   <div class="card" style="padding:10px 12px">
     <div class="memoIn">
       <input type="text" id="memoIn" enterkeyhint="done" placeholder="📝 ふと浮かんだことを置く">
@@ -516,6 +520,7 @@ details.more[open]>summary::before{content:'－ '}
 
   <h2 class="sec" id="secRev">今日の振り返り</h2>
   <div class="card">
+    <div id="autoRev2"></div>
     <div id="revMemos"></div>
     <textarea id="revNote" placeholder="効いた設計・崩れた原因・明日への一手を1〜3行で"></textarea>
     <button class="btn sm wide" id="btnRev" style="margin-top:8px">保存</button>
@@ -813,6 +818,7 @@ details.more[open]>summary::before{content:'－ '}
   <div class="row" style="margin-top:14px"><span class="tiny">📅 タイムボックス → Googleカレンダー</span><span class="sp"></span><button class="chip" id="gsCal">オン</button></div>
   <div class="row" style="margin-top:10px"><span class="tiny">✅ ハイライト・預けた疑問 → Googleタスク（リスト「ゼンヤ」）</span><span class="sp"></span><button class="chip" id="gsTask">オン</button></div>
   <div class="row" style="margin-top:10px"><span class="tiny">⚡ 出撃したら自動で送る（送った日は、◯×や編集も自動で追いかける）</span><span class="sp"></span><button class="chip" id="gsAuto">オン</button></div>
+  <div class="row" style="margin-top:10px"><span class="tiny">🌙 毎晩21時に振り返りを通知する（カレンダーの予定として入れる）</span><span class="sp"></span><button class="chip" id="gsRev">オン</button></div>
   <div class="tiny" style="margin-top:10px">予定を入れるカレンダーは、作戦タブの「予定を入れるカレンダーのID」（空ならメイン）。</div>
   <div class="f2" style="margin-top:14px">
     <button class="btn" id="btnGasTest">接続テスト</button>
@@ -912,7 +918,8 @@ function load(){try{S=JSON.parse(localStorage.getItem(KEY))||defState();}catch(e
    if(!ex)S.foods.push(Object.assign({id:uid()},f));
    else if(f.fix){ex.kcal=f.kcal;ex.p=f.p;ex.f=f.f;ex.c=f.c;}});
   S.foodSeed=FOOD_SEED;save();}}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast('保存できませんでした');}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast('保存できませんでした');}
+ if(typeof revQueue==='function')revQueue();}
 
 /* ============ helpers ============ */
 const WD=['日','月','火','水','木','金','土'];
@@ -1072,7 +1079,7 @@ function renderToday(){
  const k=dkey(), d=S.days[k], nm=nowMin(), E=id=>document.getElementById(id);
  renderHl();
  renderCond();
- paintMemos();
+ paintMemos();paintAutoRev();
  E('todayHead').innerHTML='<div class="row" style="margin-bottom:10px"><div><div style="font-size:19px;font-weight:700">'
   +labelD(k)+'</div><div class="tiny">'+esc(S.boss.mid.n)+' へ向かう1日</div></div></div>';
 
@@ -1292,7 +1299,7 @@ function renderLog(){
  renderHlLog();
  const d=S.days[today];
  document.getElementById('revNote').value=d?(d.rev||''):'';
- paintMemos();
+ paintMemos();paintAutoRev();
 }
 
 function avgCond(keys,kind){
@@ -2173,7 +2180,8 @@ function gasPayload(k){
  if(g.cal){sortBoxes(d.plan);
   o.events=d.plan.filter(b=>S.settings.calWork||b.cat!=='work').map(b=>{const st=hm(b.s),ds=boxDesc(b);
    return{id:b.id,title:(ST_MARK[b.st]||'')+CATS[b.cat].i+' '+(b.hl?'✦ ':'')+b.t,
-    start:locStr(k,st),end:locStr(k,st+b.m),desc:ds+(ds?'\n\n':'')+'— ゼンヤ（'+k+' の作戦）'};});}
+    start:locStr(k,st),end:locStr(k,st+b.m),desc:ds+(ds?'\n\n':'')+'— ゼンヤ（'+k+' の作戦）'};});
+  const rv=revWant(k);if(rv)o.events.push(rv);}
  if(g.tasks){const h=hlOf(k),L=LENS[h.lens]||LENS.sat;
   o.taskGroups=['d:'+k];
   o.tasks=[{g:'d:'+k,id:'hl',title:'✦ '+h.t,notes:'ハイライト（'+L.n+'・'+h.min+'分）— ゼンヤ',due:k,done:hlOk(k)===true}]
@@ -2191,13 +2199,99 @@ async function gasSend(k,quiet){
  const g=GS();if(!g.cal&&!g.tasks){if(!quiet)toast('送る対象が両方オフになっている');return;}
  if(gasBusy){if(!quiet)toast('送信中…');return;}
  gasBusy=true;if(!quiet)toast('Googleに送っています…');
+ for(let i=0;i<100&&revBusy;i++)await new Promise(z=>setTimeout(z,250));   // 振り返りの送信と入れ違いにしない
  const d=getDay(k,true);
- try{const r=await gasPost(gasPayload(k));
+ try{const pl=gasPayload(k),r=await gasPost(pl);
   if(!r.ok)throw new Error(r.err||'失敗した');
+  const rv=(pl.events||[]).find(x=>x.id==='rev');if(rv)revSent()[k]=revHash(rv);
   d.gas={at:dkey()+' '+hhmm(),ev:r.ev||null,tk:r.tk||null};delete d.gasErr;save();
   if(!quiet)toast('🔗 送った：予定 '+(r.ev?r.ev.add+r.ev.upd:0)+'件・タスク '+(r.tk?r.tk.add+r.tk.upd:0)+'件');
  }catch(e){d.gasErr=String(e&&e.message||e);save();toast('🔗 送れなかった：'+d.gasErr);}
  finally{gasBusy=false;if(document.getElementById('v-plan').classList.contains('on'))renderGas();}}
+/* ============ 21時の振り返り：アプリが自動でまとめ、カレンダーの予定として通知する ============ */
+const REV_AT=21*60;
+let revBusy=false;
+function revOn(){const g=GS();return gasReady()&&g.cal!==false&&g.rev!==false;}
+function revSent(){if(!S.revSent)S.revSent={};return S.revSent;}
+function revHash(x){return x.title+'|'+(S.settings.calSrc||'').trim();}
+function revFacts(k){
+ const d=S.days[k]||{plan:[]},q=(d.plan||[]).filter(b=>b.cat!=='work'),now=k<dkey()?1440:nowMin();
+ const real=q.filter(b=>b.cat!=='cheat'&&b.cat!=='rest');
+ return{d,q,done:q.filter(b=>b.st==='lo'||b.st==='hi'),
+  miss:real.filter(b=>b.st==='skip'||(b.st!=='lo'&&b.st!=='hi'&&hm(b.s)+b.m<=now)),
+  ok:hlOk(k),lz:(d.laser||[]).reduce((a,l)=>a+(l.act||0),0),
+  food:((S.meals||{})[k]||[]).length,memo:memosOf(k)};}
+function revEvent(k){
+ const t=dkey(),f=revFacts(k),has=k<=t&&(f.done.length||f.ok===true||f.ok===false||f.memo.length||f.lz||f.food);
+ const ttl=!has?'🌙 今日の振り返り｜ゼンヤを開く'
+  :'🌙 振り返り｜'+[f.q.length?'達成 '+f.done.length+'/'+f.q.length:'',f.ok===true?'✦◯':f.ok===false?'✦×':'✦まだ',f.memo.length?'📝'+f.memo.length+'件':''].filter(Boolean).join('・');
+ return{id:'rev',title:ttl,start:locStr(k,REV_AT+5),end:locStr(k,REV_AT+15),
+  desc:'ゼンヤを開くと、今日タブのいちばん上に振り返りが出ています。'+(has?'\n（数字は '+hhmm()+' 時点）':'')+'\n— ゼンヤ'};}
+function revWant(k){
+ if(!revOn())return null;
+ const t=dkey();
+ if(k<t&&!revSent()[k])return null;
+ if(k===t&&nowMin()>=REV_AT&&!revSent()[k])return null;   // 21時を過ぎてから新しくは作らない
+ return revEvent(k);}
+function revQueue(){if(!S||!gasReady())return;clearTimeout(window._revT);window._revT=setTimeout(revPush,6000);}
+async function revPush(){
+ if(!gasReady()||GS().cal===false)return;
+ if(revBusy||gasBusy){revQueue();return;}
+ const t=dkey(),snt=revSent();
+ Object.keys(snt).forEach(k=>{if(k<addD(t,-60))delete snt[k];});
+ for(let i=0;i<=7;i++){
+  const k=addD(t,i),d=S.days[k]||{},w=revWant(k);
+  if(w?snt[k]===revHash(w):!snt[k])continue;
+  if(d.gasErr||(d.gas&&!GS().auto))continue;
+  const pl=d.gas?gasPayload(k):{date:k,events:w?[w]:[]};
+  delete pl.tasks;delete pl.taskGroups;pl.cal=(S.settings.calSrc||'').trim();
+  if(gasBusy){revQueue();return;}
+  revBusy=true;
+  try{const r=await gasPost(pl);if(!r.ok)throw 0;
+   if(w)snt[k]=revHash(w);else delete snt[k];
+   try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
+  }catch(e){revBusy=false;return;}
+  revBusy=false;}}
+function revNext(k,f){
+ const d=f.d,blank=!f.done.length&&f.ok!==true&&f.ok!==false&&!f.food&&!f.memo.length;
+ if(blank)return '明日はハイライトを1つ決めるだけ。ほかは空でいい。';
+ for(const b of f.miss){let n=0;
+  for(let i=0;i<7;i++){const x=S.days[addD(k,-i)];
+   if(x&&(x.plan||[]).some(y=>y.t===b.t&&y.st!=='lo'&&y.st!=='hi'))n++;}
+  if(n>=3)return '「'+b.t+'」は7日のうち'+n+'回 ◯がない。時間を変えるか、外す。';}
+ if(f.ok===false)return '明日のハイライトは、今日の半分の量にする。';
+ if(f.miss.length>=3&&f.miss.length>f.done.length)return '明日のクエストは '+Math.max(2,f.done.length+1)+' 個までに減らす。';
+ const hp=effHP(d),mp=effMP(d);
+ if((hp!==null&&hp<=40)||(mp!==null&&mp<=40))return '明日は最低ラインだけで組む。早く寝るほうを優先する。';
+ if(!f.food)return '明日は1食だけ記録する。';
+ if(f.ok!==true&&f.ok!==false)return '✦ハイライトの ◯× を押して、今日を閉じる。';
+ return 'この形のまま、もう1日。変えなくていい。';}
+function autoRevHtml(k){
+ const f=revFacts(k),tt=a=>a.map(b=>esc(b.t)).join('、'),li=[];
+ if(f.done.length)li.push('クエスト '+f.done.length+'/'+f.q.length+'（'+tt(f.done)+'）');
+ if(f.ok===true)li.push('✦ '+esc(hlOf(k).t));
+ if(f.lz)li.push('レーザー '+f.lz+'分');
+ if(f.food){const m=mealTotal(k),T=effT();li.push('食事 '+Math.round(m.kcal)+' / '+T.kcal+'kcal・P '+r1(m.p)+' / '+T.p+'g');}
+ let h='<div class="arv"><div class="h">◯ できたこと</div>'
+  +(li.length?li.map(x=>'<div>・'+x+'</div>').join(''):'<div>まだ記録がない。いま開いた、で戻れている。</div>');
+ const ms=[];
+ if(f.ok===false)ms.push('✦ '+esc(hlOf(k).t));
+ if(f.miss.length)ms.push(tt(f.miss));
+ if(ms.length)h+='<div class="h">△ できなかったこと</div>'+ms.map(x=>'<div>・'+x+'</div>').join('');
+ h+='<div class="h">→ 明日への一手</div><div class="next">'+esc(revNext(k,f))+'</div>';
+ const mi=f.memo.map((m,i)=>[m,i]).filter(x=>!x[0].deep).sort((a,b)=>b[0].t.length-a[0].t.length)[0];
+ if(mi)h+='<div class="h">💭 深掘りするなら、これ</div>'+memoRow(mi[0],mi[1]);
+ return h+'</div>';}
+function paintAutoRev(){
+ const k=dkey(),d=S.days[k]||{},E=id=>document.getElementById(id);
+ E('autoRev').innerHTML=(nowMin()<REV_AT||d.revSeen)?'':
+  '<div class="card" style="border-color:var(--gold)"><b>🌙 今日の振り返り</b>'+autoRevHtml(k)
+  +'<div class="row" style="margin-top:12px;gap:8px;flex-wrap:wrap"><button class="btn sm" onclick="revClose()">読んだ</button><span class="sp"></span>'
+  +'<button class="btn sm" onclick="goRev()">ひとこと書く</button>'
+  +'<button class="btn sm pri" onclick="goPlan(addD(dkey(),1))">明日の作戦</button></div></div>';
+ E('autoRev2').innerHTML='<div style="margin-bottom:12px">'+autoRevHtml(k)+'</div>';}
+function revClose(){getDay(dkey(),true).revSeen=true;save();renderAll();}
+
 /* 一度送った日は、◯×・編集の変化を少し待ってから自動で追いかける */
 function gasAuto(k){
  if(!gasReady()||!GS().auto)return;
@@ -2220,9 +2314,9 @@ function renderGas(){
   +'<div><button class="chip" style="margin:9px 0 4px" onclick="openGas()">⚙️ 直結の設定</button></div>';}
 function openGas(){const g=GS();
  document.getElementById('gsUrl').value=g.url||'';document.getElementById('gsTok').value=g.token||'';
- window._gs={cal:g.cal!==false,tasks:g.tasks!==false,auto:g.auto!==false};
+ window._gs={cal:g.cal!==false,tasks:g.tasks!==false,auto:g.auto!==false,rev:g.rev!==false};
  document.getElementById('gsMsg').textContent='';paintGas();openSheet('sheetGas');}
-function paintGas(){[['gsCal','cal'],['gsTask','tasks'],['gsAuto','auto']].forEach(x=>{
+function paintGas(){[['gsCal','cal'],['gsTask','tasks'],['gsAuto','auto'],['gsRev','rev']].forEach(x=>{
  const e=document.getElementById(x[0]),on=window._gs[x[1]];e.textContent=on?'オン':'オフ';e.classList.toggle('on',on);});}
 function saveGas(){const g=GS();
  g.url=document.getElementById('gsUrl').value.trim();g.token=document.getElementById('gsTok').value.trim();
@@ -2301,6 +2395,8 @@ function renderAll(){
  if(on('v-plan'))renderPlan();
  if(on('v-meal'))renderMeal();
  if(on('v-char')){renderChar();renderLog();}}
+
+function renderAll0(){if(document.getElementById('v-today').classList.contains('on'))renderToday();}
 
 /* ============ events ============ */
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>switchView(b.dataset.v));
@@ -2391,7 +2487,7 @@ document.getElementById('btnChgGo').onclick=startLaser;
 document.getElementById('btnChgLater').onclick=closeSheet;
 document.getElementById('btnGasSave').onclick=saveGas;
 document.getElementById('btnGasTest').onclick=testGas;
-[['gsCal','cal'],['gsTask','tasks'],['gsAuto','auto']].forEach(x=>document.getElementById(x[0]).onclick=()=>{window._gs[x[1]]=!window._gs[x[1]];paintGas();});
+[['gsCal','cal'],['gsTask','tasks'],['gsAuto','auto'],['gsRev','rev']].forEach(x=>document.getElementById(x[0]).onclick=()=>{window._gs[x[1]]=!window._gs[x[1]];paintGas();});
 document.getElementById('lzPause').onclick=lzPause;
 document.getElementById('lzStop').onclick=lzStop;
 document.getElementById('lzSnd').onclick=lzSnd;
@@ -2474,12 +2570,14 @@ document.getElementById('btnRestore').onclick=()=>{
 load();
 const _t=dkey();
 if(!S.days[_t]&&nowMin()<4*60){/* 深夜起動時のケア */}
-switchView(nowMin()>=20*60&&!(S.days[addD(_t,1)]&&S.days[addD(_t,1)].locked)?'plan':'today');
+switchView('today');
+revQueue();
 setInterval(()=>{if(document.getElementById('v-today').classList.contains('on'))renderToday();},30000);
 loadFileSound();
 if(MT().run)openLaserUI();
 setInterval(()=>{const r=MT().run;if(r&&!r.paused&&lzEl(r)>=r.min*60000)finishLaser();},5000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){
+ renderAll0();revQueue();
  if(MT().run&&document.getElementById('laser').classList.contains('on')){wakeOn();lzTick();}}});
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 </script>
