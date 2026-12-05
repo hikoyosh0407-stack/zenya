@@ -8,6 +8,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ゼンヤ">
 <link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
 <link rel="apple-touch-icon" href="icon.png">
 <title>ゼンヤ｜人生RPG</title>
 <style>
@@ -320,6 +322,22 @@ label.f:first-child{margin-top:0}
 .ba .d.up{color:var(--ok);background:rgba(95,191,127,.14)}
 .ba .d.dn{color:#ff9a8a;background:rgba(224,87,74,.14)}
 .ba .d.eq{color:var(--tx3);background:var(--panel)}
+/* ステータス窓（昔のRPGの窓：黒地に白い二重枠） */
+.rpg{position:relative;background:#000;color:#fff;border:3px solid #fff;border-radius:9px;
+  box-shadow:0 0 0 3px #000,0 0 0 5px #3a3a40;padding:16px 15px 13px;margin:6px 0 16px;
+  font-family:"DotGothic16","Hiragino Sans",monospace;font-size:16px;line-height:1.75;letter-spacing:.5px}
+.rpg .nm{position:absolute;top:-14px;left:16px;background:#000;padding:0 8px;font-size:15px;cursor:pointer}
+.rpg .r{display:flex;align-items:baseline;gap:8px}
+.rpg .r .k{width:6.2em;flex:none}
+.rpg .r .v{flex:1;text-align:right;font-variant-numeric:tabular-nums}
+.rpg .r .u{width:4.2em;flex:none;text-align:left;font-size:13px;color:#bbb}
+.rpg hr{border:none;border-top:2px solid #fff;margin:7px -15px 6px}
+.rpg .g{display:block;height:7px;background:#222;margin:1px 0 3px 6.7em;border:1px solid #666}
+.rpg .g i{display:block;height:100%}
+.rpg .low{color:#ff6b5a}
+.rpg .msg{font-size:14px;color:#ddd;margin-top:4px}
+.rpg .msg::before{content:'▶ ';color:var(--gold);animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
 .rqlist{margin-top:10px;padding-top:9px;border-top:1px dashed #1d4a2e}
 .rq{display:flex;gap:8px;align-items:center;font-size:13px;padding:4px 0}
 .rq.done span{text-decoration:line-through;color:var(--tx3)}
@@ -441,6 +459,7 @@ details.more[open]>summary::before{content:'－ '}
 
 <!-- ========== 食事 ========== -->
 <section class="view" id="v-meal">
+  <div id="rpgStatus"></div>
   <div class="row" style="margin-bottom:10px">
     <button class="btn sm" id="mealPrev">‹</button>
     <div class="sp" style="text-align:center"><b id="mealDate">-</b><div class="tiny" id="mealSub"></div></div>
@@ -1668,8 +1687,43 @@ function mealTotal(k){const t={kcal:0,p:0,f:0,c:0};
  mealsOf(k).forEach(m=>{t.kcal+=m.kcal;t.p+=m.p;t.f+=m.f;t.c+=m.c;});
  return t;}
 function r1(x){return Math.round(x*10)/10;}
+/* ============ ステータス窓：からだの今を、昔のRPGのステータスふうに ============ */
+function rpgStatus(){
+ const L=levelInfo(),t=dkey(),d=S.days[t]||{},bd=B().days,T=effT(),m=mealTotal(t);
+ const wk=Object.keys(bd).filter(k=>typeof bd[k].w==='number').sort(),fk=wk.filter(k=>typeof bd[k].fat==='number');
+ const w=wk.length?bd[wk[wk.length-1]].w:null,f=fk.length?bd[fk[fk.length-1]].fat:null;
+ const hp=effHP(d),mp=effMP(d),goal=13;
+ const r=(k,v,u,c)=>'<div class="r"><span class="k">'+k+'</span><span class="v'+(c?' '+c:'')+'">'+v+'</span><span class="u">'+(u||'')+'</span></div>';
+ const bar=(v,c)=>v===null?'':'<span class="g"><i style="width:'+v+'%;background:'+c+'"></i></span>';
+ let st='げんき',msg='';
+ if(hp===null&&mp===null){st='？？？';msg='けさの HP・MP が まだ わからない。';}
+ else{const cm=condMode(hp??60,mp??60);
+  st=cm.k==='go'?'ぜっこうちょう':cm.k==='low'?'つかれ':'ふつう';
+  msg=cm.k==='low'?'むりは しない。さいていラインで かち。':cm.k==='go'?'いちばん おもい クエストから いこう。':'さいていラインを ふめば いい。';}
+ if(f!==null&&f<=goal)msg='たいしぼうりつ '+goal+'% に とうたつ！ ボスを たおした！';
+ else if(f!==null&&!msg.startsWith('けさ'))msg+='<br>'+goal+'% まで あと '+(f-goal).toFixed(1)+'。';
+ const P=Math.round(m.p),kc=Math.round(m.kcal);
+ return '<div class="rpg"><span class="nm" onclick="renameHero()">'+esc(S.settings.hero||'あなた')+'</span>'
+  +r('レベル',L.lv,'',)+r('しょくぎょう','<span style="font-size:14px">'+esc(L.rank)+'</span>')
+  +r('HP',hp===null?'－':hp,'/ 100',hp!==null&&hp<=40?'low':'')+bar(hp,'#e0574a')
+  +r('MP',mp===null?'－':mp,'/ 100',mp!==null&&mp<=40?'low':'')+bar(mp,'#4a9ee0')
+  +r('じょうたい',st,'',st==='つかれ'?'low':'')
+  +'<hr>'
+  +r('たいじゅう',w===null?'－':w.toFixed(1),'kg')
+  +r('たいしぼう',f===null?'－':f.toFixed(1),'%')
+  +r('ちから',S.stats.body||0,'')
+  +r('きゅうかんび',dryStreak(),'れんぞく')
+  +r('たんぱく',P,'/ '+T.p+'g',P<T.p*0.9&&nowMin()>=20*60?'low':'')
+  +r('カロリー',kc,'/ '+T.kcal,kc>T.kcal?'low':'')
+  +'<hr>'
+  +r('けいけんち',S.exp,'')+r('つぎのレベル',L.need-L.rest,'')
+  +'<div class="msg">'+msg+'</div></div>';}
+function renameHero(){const v=prompt('なまえ（ステータスの いちばん上）',S.settings.hero||'');
+ if(v===null)return;S.settings.hero=v.trim().slice(0,8);save();renderMeal();}
+
 function renderMeal(){
  if(!curMealKey)curMealKey=dkey();
+ document.getElementById('rpgStatus').innerHTML=rpgStatus();
  const k=curMealKey,T=effT(),t=mealTotal(k),list=mealsOf(k);
  document.getElementById('mealDate').textContent=labelD(k);
  document.getElementById('mealSub').textContent=list.length?list.length+'件 記録':'まだ記録がない';
