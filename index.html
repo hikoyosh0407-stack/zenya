@@ -849,6 +849,7 @@ details.more[open]>summary::before{content:'－ '}
   <div class="row" style="margin-top:14px"><span class="tiny">📅 タイムボックス → Googleカレンダー</span><span class="sp"></span><button class="chip" id="gsCal">オン</button></div>
   <div class="row" style="margin-top:10px"><span class="tiny">✅ ハイライト・預けた疑問 → Googleタスク（リスト「ゼンヤ」）</span><span class="sp"></span><button class="chip" id="gsTask">オン</button></div>
   <div class="row" style="margin-top:10px"><span class="tiny">⚡ 出撃したら自動で送る（送った日は、◯×や編集も自動で追いかける）</span><span class="sp"></span><button class="chip" id="gsAuto">オン</button></div>
+  <div class="row" style="margin-top:10px"><span class="tiny">📝 メモと深掘りをGoogleの表「ゼンヤ_メモ」に残す（Obsidianに書き出して、Claudeと共有する）</span><span class="sp"></span><button class="chip" id="gsMemo">オン</button></div>
   <div class="row" style="margin-top:10px"><span class="tiny">🌙 毎晩21時に振り返りを通知する（カレンダーの予定として入れる）</span><span class="sp"></span><button class="chip" id="gsRev">オン</button></div>
   <div class="tiny" style="margin-top:10px">予定を入れるカレンダーは、作戦タブの「予定を入れるカレンダーのID」（空ならメイン）。</div>
   <div class="f2" style="margin-top:14px">
@@ -950,7 +951,8 @@ function load(){try{S=JSON.parse(localStorage.getItem(KEY))||defState();}catch(e
    else if(f.fix){ex.kcal=f.kcal;ex.p=f.p;ex.f=f.f;ex.c=f.c;}});
   S.foodSeed=FOOD_SEED;save();}}
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){toast('保存できませんでした');}
- if(typeof revQueue==='function')revQueue();}
+ if(typeof revQueue==='function')revQueue();
+ if(typeof memoQueue==='function')memoQueue();}
 
 /* ============ helpers ============ */
 const WD=['日','月','火','水','木','金','土'];
@@ -2362,6 +2364,33 @@ function paintAutoRev(){
  E('autoRev2').innerHTML='<div style="margin-bottom:12px">'+autoRevHtml(k)+'</div>';}
 function revClose(){getDay(dkey(),true).revSeen=true;save();renderAll();}
 
+/* ============ 📝メモ → Googleの表「ゼンヤ_メモ」→ Obsidian（Claudeと共有する、人生の積み重ね） ============ */
+function memoOn(){return gasReady()&&GS().memo!==false;}
+function memoQueue(){if(!S||!memoOn())return;clearTimeout(window._memoT);window._memoT=setTimeout(memoPush,7000);}
+let memoBusy=false;
+async function memoPush(){
+ if(!memoOn())return;
+ if(memoBusy){memoQueue();return;}
+ const sent=S.memoSent||(S.memoSent={}),cur={},ups=[];let fixed=false;
+ Object.keys(S.days).sort().forEach(k=>{(S.days[k].memo||[]).forEach(m=>{
+  if(!m.id){m.id=uid()+uid();fixed=true;}
+  const o={id:m.id,date:k,at:m.at||'',t:m.t||'',deep:m.deep||''},h=o.date+'|'+o.at+'|'+o.t+'|'+o.deep;
+  cur[m.id]=h;if(sent[m.id]!==h)ups.push(o);});});
+ if(fixed)try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
+ const del=Object.keys(sent).filter(id=>!cur[id]);
+ if(!ups.length&&!del.length)return;
+ memoBusy=true;
+ try{for(let i=0;i<Math.max(ups.length,1);i+=200){
+   const r=await gasPost({memos:ups.slice(i,i+200),memoDel:i?[]:del});
+   if(!r.ok)throw new Error(r.err||'失敗');
+   if(!r.memo)throw new Error('中継スクリプトが古い（Code.gs を新しくして、新バージョンでデプロイ）');
+   ups.slice(i,i+200).forEach(o=>sent[o.id]=cur[o.id]);if(!i)del.forEach(id=>delete sent[id]);}
+  delete S.memoErr;S.memoAt=dkey()+' '+hhmm();
+ }catch(e){S.memoErr=String(e&&e.message||e);}
+ memoBusy=false;
+ try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
+ if(typeof paintMemos==='function')paintMemos();}
+
 /* 一度送った日は、◯×・編集の変化を少し待ってから自動で追いかける */
 function gasAuto(k){
  if(!gasReady()||!GS().auto)return;
@@ -2384,9 +2413,9 @@ function renderGas(){
   +'<div><button class="chip" style="margin:9px 0 4px" onclick="openGas()">⚙️ 直結の設定</button></div>';}
 function openGas(){const g=GS();
  document.getElementById('gsUrl').value=g.url||'';document.getElementById('gsTok').value=g.token||'';
- window._gs={cal:g.cal!==false,tasks:g.tasks!==false,auto:g.auto!==false,rev:g.rev!==false};
+ window._gs={cal:g.cal!==false,tasks:g.tasks!==false,auto:g.auto!==false,rev:g.rev!==false,memo:g.memo!==false};
  document.getElementById('gsMsg').textContent='';paintGas();openSheet('sheetGas');}
-function paintGas(){[['gsCal','cal'],['gsTask','tasks'],['gsAuto','auto'],['gsRev','rev']].forEach(x=>{
+function paintGas(){[['gsCal','cal'],['gsTask','tasks'],['gsAuto','auto'],['gsRev','rev'],['gsMemo','memo']].forEach(x=>{
  const e=document.getElementById(x[0]),on=window._gs[x[1]];e.textContent=on?'オン':'オフ';e.classList.toggle('on',on);});}
 function saveGas(){const g=GS();
  g.url=document.getElementById('gsUrl').value.trim();g.token=document.getElementById('gsTok').value.trim();
@@ -2427,11 +2456,12 @@ function paintMemos(){
   +'<button class="btn sm" onclick="goRev()">🌙 振り返りで見る</button></div></div>';
  const rv=E('revMemos');
  if(rv){const n=ms.filter(m=>m.deep).length;
-  rv.innerHTML=!ms.length?'':'<div class="tiny" style="margin-bottom:4px">📝 今日のメモ '+ms.length+'件（深掘り '+n+'件）— 引っかかるものだけ、押して深掘りする</div>'
+  const sh=!memoOn()?'':S.memoErr?'<span style="color:var(--warn)">⚠️ 共有できていない：'+esc(S.memoErr)+'</span>':S.memoAt?'🔗 '+esc(S.memoAt.slice(5))+' にGoogleへ保存':'';
+  rv.innerHTML=!ms.length?'':'<div class="tiny" style="margin-bottom:4px">📝 今日のメモ '+ms.length+'件（深掘り '+n+'件）— 引っかかるものだけ、押して深掘りする'+(sh?'<br>'+sh:'')+'</div>'
    +'<div style="margin-bottom:10px">'+ms.map((m,i)=>memoRow(m,i)).join('')+'</div>';}}
 function addMemo(){
  const i=document.getElementById('memoIn'),v=i.value.trim();if(!v)return;
- const d=getDay(dkey(),true);(d.memo=d.memo||[]).push({t:v,at:hhmm(),deep:''});
+ const d=getDay(dkey(),true);(d.memo=d.memo||[]).push({id:uid()+uid(),t:v,at:hhmm(),deep:''});
  i.value='';save();paintMemos();toast('📝 置いた');}
 function openMemo(i){
  const m=memosOf(dkey())[i];if(!m)return;window._mi=i;
@@ -2557,7 +2587,7 @@ document.getElementById('btnChgGo').onclick=startLaser;
 document.getElementById('btnChgLater').onclick=closeSheet;
 document.getElementById('btnGasSave').onclick=saveGas;
 document.getElementById('btnGasTest').onclick=testGas;
-[['gsCal','cal'],['gsTask','tasks'],['gsAuto','auto'],['gsRev','rev']].forEach(x=>document.getElementById(x[0]).onclick=()=>{window._gs[x[1]]=!window._gs[x[1]];paintGas();});
+[['gsCal','cal'],['gsTask','tasks'],['gsAuto','auto'],['gsRev','rev'],['gsMemo','memo']].forEach(x=>document.getElementById(x[0]).onclick=()=>{window._gs[x[1]]=!window._gs[x[1]];paintGas();});
 document.getElementById('lzPause').onclick=lzPause;
 document.getElementById('lzStop').onclick=lzStop;
 document.getElementById('lzSnd').onclick=lzSnd;
@@ -2641,13 +2671,13 @@ load();
 const _t=dkey();
 if(!S.days[_t]&&nowMin()<4*60){/* 深夜起動時のケア */}
 switchView('today');
-revQueue();
+revQueue();memoQueue();
 setInterval(()=>{if(document.getElementById('v-today').classList.contains('on'))renderToday();},30000);
 loadFileSound();
 if(MT().run)openLaserUI();
 setInterval(()=>{const r=MT().run;if(r&&!r.paused&&lzEl(r)>=r.min*60000)finishLaser();},5000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){
- renderAll0();revQueue();
+ renderAll0();revQueue();memoQueue();
  if(MT().run&&document.getElementById('laser').classList.contains('on')){wakeOn();lzTick();}}});
 if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
 </script>
