@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0f1117">
+<meta name="theme-color" content="#0c0c0e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="ゼンヤ">
@@ -12,10 +12,10 @@
 <title>ゼンヤ｜人生RPG</title>
 <style>
 :root{
-  --bg:#0f1117; --panel:#171a24; --panel2:#1e2230; --line:#2a3040;
-  --tx:#e8eaf0; --tx2:#9aa2b5; --tx3:#6b7285;
-  --gold:#d9a441; --gold2:#f0c778;
-  --body:#e0574a; --mind:#4a9ee0; --keep:#d9a441; --life:#5fbf7f; --heart:#9a7fd0;
+  --bg:#0c0c0e; --panel:#17171a; --panel2:#1f1f23; --line:#2c2c31;
+  --tx:#f2eee6; --tx2:#a6a39c; --tx3:#75726c;
+  --gold:#ff7a1a; --gold2:#ffa24a;
+  --body:#e0574a; --mind:#4a9ee0; --keep:#ff7a1a; --life:#5fbf7f; --heart:#9a7fd0;
   --ok:#5fbf7f; --warn:#e0a04a; --ng:#e0574a;
   --sat:env(safe-area-inset-top); --sab:env(safe-area-inset-bottom);
 }
@@ -29,29 +29,29 @@ button{cursor:pointer;border:none;background:none}
 a{color:var(--gold2)}
 
 /* header */
-header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(15,17,23,.94);
+header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(12,12,14,.94);
   backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:var(--sat)}
 .hd{display:flex;align-items:center;gap:10px;padding:8px 14px 9px}
-.lvbadge{flex:0 0 auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;
-  background:radial-gradient(circle at 30% 25%,#3a3f52,#1b1f2b);border:1.5px solid var(--gold);
-  font-weight:700;font-size:15px;color:var(--gold2);line-height:1}
-.lvbadge small{display:block;font-size:8px;color:var(--tx3);letter-spacing:.5px}
+.lvbadge{flex:0 0 auto;width:42px;height:42px;border-radius:9px;display:grid;place-items:center;
+  background:var(--gold);border:none;box-shadow:0 0 14px rgba(255,122,26,.35);
+  font-weight:900;font-size:19px;color:#1a0c00;line-height:1;letter-spacing:-.5px}
+.lvbadge small{display:block;font-size:8px;color:#4a2000;letter-spacing:.5px;font-weight:700}
 .hdmain{flex:1;min-width:0}
 .hdtitle{font-size:12px;color:var(--tx2);display:flex;justify-content:space-between;gap:8px}
 .hdtitle b{color:var(--gold2);font-weight:600}
-.xpbar{height:6px;border-radius:3px;background:#252a38;overflow:hidden;margin-top:4px}
+.xpbar{height:6px;border-radius:3px;background:#26262b;overflow:hidden;margin-top:4px}
 .xpbar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));width:0;transition:width .5s}
 
-.gearbar{width:100%;display:block;padding:0;background:#131720;border-top:1px solid #1e2330;text-align:left}
+.gearbar{width:100%;display:block;padding:0;background:#141416;border-top:1px solid #202024;text-align:left}
 .gearbar .gr{display:flex;align-items:center;gap:7px;padding:5px 14px 6px}
 .gearbar .ic{font-size:13px}
 .gearbar .tt{flex:1;min-width:0;font-size:11.5px;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .gearbar .tt em{font-style:normal;color:var(--tx3)}
 .gearbar .pg{font-size:10.5px;color:var(--tx3);font-variant-numeric:tabular-nums;flex:0 0 auto}
-.gearbar .pbar{height:2px;background:#1e2330}
+.gearbar .pbar{height:2px;background:#202024}
 .gearbar .gslots{display:flex}
 .gearbar .gs{flex:1;min-width:0;cursor:pointer}
-.gearbar .gs+.gs{border-left:1px solid #1e2330}
+.gearbar .gs+.gs{border-left:1px solid #202024}
 .gearbar .gs+.gs .gr{padding-left:10px}
 .gearbar .gslots .gs:first-child:not(:last-child) .gr{padding-right:10px}
 .gearbar .pbar i{display:block;height:100%;background:linear-gradient(90deg,#4a9ee0,#7fc4f0);transition:width .5s}
@@ -64,7 +64,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(15,17,23,.
 .bkrow .n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bkrow .d{font-size:10.5px;color:var(--tx3);flex:0 0 auto}
 /* nav */
-nav{position:fixed;bottom:0;left:0;right:0;z-index:50;display:flex;background:rgba(15,17,23,.96);
+nav{position:fixed;bottom:0;left:0;right:0;z-index:50;display:flex;background:rgba(12,12,14,.96);
   backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:var(--sab)}
 nav button{flex:1;padding:8px 0 7px;color:var(--tx3);font-size:10px;text-align:center;transition:color .2s}
 nav button span{display:block;font-size:20px;line-height:1.3;filter:grayscale(1) opacity(.55);transition:.2s}
@@ -79,7 +79,7 @@ main{padding:14px 14px 24px;max-width:640px;margin:0 auto}
 /* common parts */
 .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
 .card.flat{background:transparent;border-style:dashed}
-h2.sec{font-size:12px;letter-spacing:1.5px;color:var(--tx3);margin:22px 0 8px;font-weight:600}
+h2.sec{font-size:12px;letter-spacing:1.5px;color:var(--tx3);margin:22px 0 8px;font-weight:800}
 h2.sec:first-child{margin-top:4px}
 .muted{color:var(--tx2);font-size:13px}
 .tiny{font-size:11px;color:var(--tx3);line-height:1.5}
@@ -87,7 +87,7 @@ h2.sec:first-child{margin-top:4px}
 .sp{flex:1}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 16px;border-radius:11px;
   background:var(--panel2);border:1px solid var(--line);color:var(--tx);font-size:14px;font-weight:600}
-.btn.pri{background:linear-gradient(135deg,#c8952f,#e5b95e);color:#231a06;border-color:#e5b95e}
+.btn.pri{background:linear-gradient(135deg,#ff6a00,#ff8f33);color:#1a0c00;border-color:#ff8f33}
 .btn.sm{padding:7px 11px;font-size:12.5px;border-radius:9px;white-space:nowrap}
 .btn.wide{width:100%}
 .btn:active{transform:scale(.985)}
@@ -95,9 +95,9 @@ h2.sec:first-child{margin-top:4px}
 .chips{display:flex;gap:7px;flex-wrap:wrap}
 .chip{padding:6px 11px;border-radius:99px;background:var(--panel2);border:1px solid var(--line);
   font-size:12.5px;color:var(--tx2)}
-.chip.on{background:#2f2717;border-color:var(--gold);color:var(--gold2)}
+.chip.on{background:#33200f;border-color:var(--gold);color:var(--gold2)}
 input[type=text],input[type=time],input[type=number],input[type=date],textarea,select{
-  width:100%;padding:10px 11px;background:#12151d;border:1px solid var(--line);border-radius:10px;
+  width:100%;padding:10px 11px;background:#141416;border:1px solid var(--line);border-radius:10px;
   color:var(--tx);outline:none}
 input:focus,textarea:focus,select:focus{border-color:var(--gold)}
 textarea{resize:vertical;min-height:64px;line-height:1.6}
@@ -105,20 +105,20 @@ label.f{display:block;font-size:11px;color:var(--tx3);margin:12px 0 5px;letter-s
 label.f:first-child{margin-top:0}
 
 /* today */
-.nowcard{background:linear-gradient(160deg,#1d2333,#151822);border:1px solid #333c52;border-radius:16px;
+.nowcard{background:linear-gradient(160deg,#1f1f23,#161618);border:1px solid #36363c;border-radius:16px;
   padding:16px;margin-bottom:14px;position:relative;overflow:hidden}
-.nowcard:before{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 100% 0%,rgba(217,164,65,.13),transparent 70%)}
+.nowcard:before{content:"";position:absolute;inset:0;background:radial-gradient(80% 60% at 100% 0%,rgba(255,122,26,.13),transparent 70%)}
 .nowcard>*{position:relative}
 .nowlabel{font-size:10.5px;letter-spacing:2px;color:var(--gold);font-weight:700}
-.nowtitle{font-size:21px;font-weight:700;line-height:1.35;margin:6px 0 2px}
+.nowtitle{font-size:22px;font-weight:800;line-height:1.35;margin:6px 0 2px}
 .nowtime{font-size:12px;color:var(--tx2)}
 .ring{position:absolute;top:14px;right:14px;width:52px;height:52px}
 .ring text{font-size:13px;fill:var(--tx);font-weight:700}
 .lines{margin-top:12px;display:grid;gap:6px}
-.line{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;background:#12151d80;padding:8px 10px;border-radius:9px}
-.line b{flex:0 0 auto;font-size:10.5px;padding:2px 7px;border-radius:6px;background:#2a3040;color:var(--tx2);margin-top:2px}
+.line{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;background:#14141680;padding:8px 10px;border-radius:9px}
+.line b{flex:0 0 auto;font-size:10.5px;padding:2px 7px;border-radius:6px;background:#2c2c31;color:var(--tx2);margin-top:2px}
 .line.lo b{background:#2f3a2c;color:#9fd6a8}
-.line.hi b{background:#3a3423;color:var(--gold2)}
+.line.hi b{background:#3d2612;color:var(--gold2)}
 .line.it b{background:#33283a;color:#d5a8e0}
 
 .tl{position:relative;padding-left:60px}
@@ -128,7 +128,7 @@ label.f:first-child{margin-top:0}
   color:var(--tx3);font-variant-numeric:tabular-nums}
 .box .dot{position:absolute;left:-16px;top:16px;width:9px;height:9px;border-radius:50%;
   background:var(--bg);border:2px solid var(--line)}
-.box.now .dot{border-color:var(--gold);box-shadow:0 0 0 4px rgba(217,164,65,.18)}
+.box.now .dot{border-color:var(--gold);box-shadow:0 0 0 4px rgba(255,122,26,.18)}
 .bx{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 12px;
   border-left:3px solid var(--line)}
 .box.now .bx{background:var(--panel2);border-color:#3a4258}
@@ -141,9 +141,9 @@ label.f:first-child{margin-top:0}
 .box.skip .bx{opacity:.42}
 .acts{display:flex;gap:6px;margin-top:9px}
 .acts button{flex:1;padding:8px 0;border-radius:9px;font-size:12px;font-weight:600;
-  background:#12151d;border:1px solid var(--line);color:var(--tx2)}
+  background:#141416;border:1px solid var(--line);color:var(--tx2)}
 .acts button.on-lo{background:#22301f;border-color:#4a7a4a;color:#a9dfb0}
-.acts button.on-hi{background:linear-gradient(135deg,#c8952f,#e5b95e);border-color:#e5b95e;color:#231a06}
+.acts button.on-hi{background:linear-gradient(135deg,#ff6a00,#ff8f33);border-color:#ff8f33;color:#1a0c00}
 .acts button.on-sk{background:#2a2430;border-color:#4a4055;color:#c0aecd}
 
 .zero{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;margin-bottom:12px;
@@ -153,12 +153,12 @@ label.f:first-child{margin-top:0}
 .zero .tt{font-size:13.5px;font-weight:600}
 
 /* plan */
-.gauge{height:26px;border-radius:8px;background:#12151d;border:1px solid var(--line);overflow:hidden;display:flex;position:relative}
+.gauge{height:26px;border-radius:8px;background:#141416;border:1px solid var(--line);overflow:hidden;display:flex;position:relative}
 .gauge i{display:block;height:100%}
 .gauge .lb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
   font-size:11.5px;font-weight:700;text-shadow:0 1px 3px #000}
-.warnbox{display:flex;gap:9px;padding:11px 12px;border-radius:11px;background:#251d12;
-  border:1px solid #5a4526;font-size:12.5px;color:#e8cf9e;margin-top:10px}
+.warnbox{display:flex;gap:9px;padding:11px 12px;border-radius:11px;background:#26170c;
+  border:1px solid #6b3a14;font-size:12.5px;color:#ffd3a8;margin-top:10px}
 .warnbox.ok{background:#16211a;border-color:#33502f;color:#a9dfb0}
 
 /* char */
@@ -168,7 +168,7 @@ label.f:first-child{margin-top:0}
 .statgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center}
 .slist{display:grid;gap:7px}
 .sitem{font-size:12px}
-.sitem .sb{height:5px;border-radius:3px;background:#252a38;margin-top:3px;overflow:hidden}
+.sitem .sb{height:5px;border-radius:3px;background:#26262b;margin-top:3px;overflow:hidden}
 .sitem .sb i{display:block;height:100%;border-radius:3px}
 .titles{display:grid;gap:8px}
 .tt2{display:flex;gap:10px;align-items:center;padding:9px 11px;border-radius:11px;background:var(--panel2);border:1px solid var(--line)}
@@ -181,40 +181,40 @@ label.f:first-child{margin-top:0}
 
 /* log */
 .grid7{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
-.gcell{aspect-ratio:1;border-radius:7px;background:#161a24;border:1px solid #202634;
+.gcell{aspect-ratio:1;border-radius:7px;background:#18181b;border:1px solid #232327;
   display:grid;place-items:center;font-size:10px;color:var(--tx3)}
 .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
 .metric{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
-.metric .n{font-size:22px;font-weight:700;color:var(--gold2);font-variant-numeric:tabular-nums}
+.metric .n{font-size:28px;font-weight:900;color:var(--tx);letter-spacing:-.5px;line-height:1.2;font-variant-numeric:tabular-nums}
 .metric .l{font-size:11px;color:var(--tx3)}
 
 /* condition */
 .cond{background:linear-gradient(160deg,#1b2130,#141822);border:1px solid #2f3a4d;border-radius:14px;padding:14px;margin-bottom:12px}
 .gauge2{display:flex;align-items:center;gap:9px;margin-top:8px}
 .gauge2 .k{font-size:11px;font-weight:800;letter-spacing:1px;width:22px}
-.gauge2 .bar{flex:1;height:13px;border-radius:7px;background:#0d1017;border:1px solid #2a3040;overflow:hidden;position:relative}
+.gauge2 .bar{flex:1;height:13px;border-radius:7px;background:#0e0e10;border:1px solid #2c2c31;overflow:hidden;position:relative}
 .gauge2 .bar i{display:block;height:100%;transition:width .5s}
 .gauge2 .bar i.bst{position:absolute;top:0;bottom:0;height:100%;
   background:repeating-linear-gradient(45deg,#7fe0c0,#7fe0c0 3px,#5fbf9f 3px,#5fbf9f 6px)}
-.gauge2 .bar .seg{position:absolute;top:0;bottom:0;width:1px;background:#0d1017}
+.gauge2 .bar .seg{position:absolute;top:0;bottom:0;width:1px;background:#0e0e10}
 .gauge2 .v{font-size:11px;color:var(--tx2);width:34px;text-align:right;font-variant-numeric:tabular-nums}
 .dots{display:flex;gap:6px;margin-top:6px}
-.dots button{flex:1;padding:9px 0 7px;border-radius:9px;background:#12151d;border:1px solid var(--line);
+.dots button{flex:1;padding:9px 0 7px;border-radius:9px;background:#141416;border:1px solid var(--line);
   font-size:10.5px;color:var(--tx3);line-height:1.3}
 .dots button b{display:block;font-size:15px;margin-bottom:1px}
-.dots button.on{border-color:var(--gold);background:#2b2517;color:var(--gold2)}
+.dots button.on{border-color:var(--gold);background:#2e1d0e;color:var(--gold2)}
 .advice{display:flex;gap:9px;padding:10px 12px;border-radius:11px;margin-top:11px;font-size:12.5px;line-height:1.55}
 .advice.go{background:#16211a;border:1px solid #33502f;color:#a9dfb0}
-.advice.mid{background:#1a1e28;border:1px solid #333c52;color:#c3cbdd}
-.advice.low{background:#251d12;border:1px solid #5a4526;color:#e8cf9e}
-.mmbadge{display:inline-block;font-size:10px;padding:2px 8px;border-radius:99px;background:#3a3423;color:var(--gold2);margin-left:6px}
+.advice.mid{background:#1a1e28;border:1px solid #36363c;color:#c3cbdd}
+.advice.low{background:#26170c;border:1px solid #6b3a14;color:#ffd3a8}
+.mmbadge{display:inline-block;font-size:10px;padding:2px 8px;border-radius:99px;background:#3d2612;color:var(--gold2);margin-left:6px}
 /* meal */
-.kcalbar{height:30px;border-radius:9px;background:#12151d;border:1px solid var(--line);overflow:hidden;position:relative}
+.kcalbar{height:30px;border-radius:9px;background:#141416;border:1px solid var(--line);overflow:hidden;position:relative}
 .kcalbar i{display:block;height:100%;transition:width .45s}
 .kcalbar .lb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;text-shadow:0 1px 3px #000}
 .lanes3{display:flex;gap:16px;justify-content:center;align-items:flex-end;margin:16px 0 4px}
 .lane{flex:1;max-width:80px;text-align:center}
-.lanebox{position:relative;width:100%;height:150px;border:2px solid #2a3040;border-radius:7px;overflow:hidden;background:#12151d}
+.lanebox{position:relative;width:100%;height:150px;border:2px solid #2c2c31;border-radius:7px;overflow:hidden;background:#141416}
 .lane.f .lanebox{border:4px double #5a4a2a;width:78%;margin:0 auto}
 .lanefill{position:absolute;left:0;right:0;bottom:0;transition:height .45s}
 .lanespill{position:absolute;left:0;right:0;top:0;
@@ -234,14 +234,14 @@ label.f:first-child{margin-top:0}
 /* pitari: 飲酒・21日ボード */
 .verdict{border-radius:13px;padding:13px 14px;border:1px solid var(--line);background:var(--panel2)}
 .verdict.dry{background:#16211a;border-color:#33502f}
-.verdict.free{background:#251d12;border-color:#5a4526}
+.verdict.free{background:#26170c;border-color:#6b3a14}
 .verdict.party{background:#241c2c;border-color:#3d3050}
 .verdict .lb{font-size:17px;font-weight:700}
 .verdict .say{font-size:12px;color:var(--tx2);margin-top:4px;line-height:1.55}
 .b21{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:7px}
-.b21 .c{aspect-ratio:1;border-radius:7px;background:#12151d;border:1px solid #202634;position:relative;
+.b21 .c{aspect-ratio:1;border-radius:7px;background:#141416;border:1px solid #232327;position:relative;
   display:grid;place-items:center;font-size:10px;color:var(--tx3)}
-.b21 .c.done{background:rgba(217,164,65,.18);border-color:#6b5a2a;color:var(--gold2)}
+.b21 .c.done{background:rgba(255,122,26,.18);border-color:#7a4316;color:var(--gold2)}
 .b21 .c.missed{opacity:.35}
 .b21 .c.today{box-shadow:0 0 0 2px #4a9ee0}
 .b21 .c .dr{position:absolute;right:1px;bottom:0;font-size:9px}
@@ -251,10 +251,10 @@ label.f:first-child{margin-top:0}
   border:1px solid var(--line);margin-bottom:8px;font-size:14px}
 .qbtn.ok{background:#16211a;border-color:#33502f}
 .qbtn.ng{background:#231a1a;border-color:#553a3a}
-.dcell{aspect-ratio:1;border-radius:7px;border:1px solid #202634;display:grid;place-items:center;
-  font-size:10px;background:#12151d;color:var(--tx3);position:relative}
+.dcell{aspect-ratio:1;border-radius:7px;border:1px solid #232327;display:grid;place-items:center;
+  font-size:10px;background:#141416;color:var(--tx3);position:relative}
 .dcell.dry{background:#16211a;border-color:#2f4a2c}
-.dcell.free{background:#251d12;border-color:#4a3a20}
+.dcell.free{background:#26170c;border-color:#4a3a20}
 .dcell.party{background:#241c2c;border-color:#3d3050}
 .dcell.kept:after{content:"💧";position:absolute;right:1px;bottom:0;font-size:9px}
 .dcell.drank:after{content:"🍺";position:absolute;right:1px;bottom:0;font-size:9px}
@@ -280,7 +280,7 @@ label.f:first-child{margin-top:0}
 .trebox .t1{font-size:12px;letter-spacing:3px;color:var(--gold);font-weight:700;margin-top:6px}
 .trebox .t2{font-size:22px;font-weight:700;margin:8px 0 18px}
 .toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(80px + var(--sab));
-  background:#2a3040;border:1px solid var(--line);color:var(--tx);padding:10px 16px;border-radius:99px;
+  background:#2c2c31;border:1px solid var(--line);color:var(--tx);padding:10px 16px;border-radius:99px;
   font-size:13px;z-index:110;opacity:0;transition:.3s;pointer-events:none;white-space:nowrap}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
 
@@ -307,7 +307,20 @@ label.f:first-child{margin-top:0}
 .memoR .tx{flex:1;min-width:0;word-break:break-all}
 .memoR .dp{font-size:11px;color:var(--gold2);flex:none}
 .memoQ{margin:6px 0 0 18px;padding:0;font-size:12.5px;color:var(--tx2);line-height:1.8}
-.rqlist{margin-top:10px;padding-top:9px;border-top:1px dashed #4a3c20}
+.fire{display:inline-flex;align-items:center;gap:2px;font-size:11.5px;font-weight:800;color:#ffb27a;
+  background:rgba(255,122,26,.14);border:1px solid rgba(255,122,26,.45);border-radius:6px;padding:0 7px;line-height:1.7;vertical-align:middle;white-space:nowrap}
+.sv{font-size:24px;font-weight:900;letter-spacing:-.5px;line-height:1.1;font-variant-numeric:tabular-nums}
+.sv small{font-size:11px;font-weight:800;color:var(--ok);margin-left:4px;letter-spacing:0}
+.ba{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.ba>div{background:var(--panel2);border:1px solid var(--line);border-radius:11px;padding:10px 11px;min-width:0}
+.ba .l{font-size:11px;color:var(--tx3);font-weight:700}
+.ba .f{font-size:11px;color:var(--tx3);margin-top:2px}
+.ba .n{font-size:24px;font-weight:900;letter-spacing:-.5px;line-height:1.2;font-variant-numeric:tabular-nums}
+.ba .d{display:inline-block;font-size:11px;font-weight:800;border-radius:5px;padding:0 6px;margin-top:3px}
+.ba .d.up{color:var(--ok);background:rgba(95,191,127,.14)}
+.ba .d.dn{color:#ff9a8a;background:rgba(224,87,74,.14)}
+.ba .d.eq{color:var(--tx3);background:var(--panel)}
+.rqlist{margin-top:10px;padding-top:9px;border-top:1px dashed #4d2f14}
 .rq{display:flex;gap:8px;align-items:center;font-size:13px;padding:4px 0}
 .rq.done span{text-decoration:line-through;color:var(--tx3)}
 .rq button{font-size:11px;padding:3px 8px;border-radius:8px;border:1px solid var(--line);color:var(--tx2)}
@@ -337,7 +350,7 @@ details.more[open]>summary::before{content:'－ '}
   padding:calc(var(--sat) + 30px) 24px calc(var(--sab) + 30px)}
 .endpage.on{display:flex;flex-direction:column;align-items:center;justify-content:center}
 .endpage .big{font-size:26px;font-weight:700;margin:10px 0 6px}
-.endpage .box{width:100%;max-width:340px;margin:22px 0;padding:14px;border-radius:14px;background:#12141c;border:1px solid #2a3040;text-align:left}
+.endpage .box{width:100%;max-width:340px;margin:22px 0;padding:14px;border-radius:14px;background:#12141c;border:1px solid #2c2c31;text-align:left}
 </style>
 </head>
 <body>
@@ -484,6 +497,9 @@ details.more[open]>summary::before{content:'－ '}
       <div class="slist" id="statList"></div>
     </div>
   </div>
+
+  <h2 class="sec">1日目 → 今</h2>
+  <div class="card" id="baBox"></div>
 
   <h2 class="sec">連携</h2>
   <div class="chips" style="margin-bottom:20px">
@@ -837,11 +853,11 @@ const KEY='zenya-v1';
 const CATS={
  train:{n:'鍛錬',i:'💪',c:'#e0574a',st:'body'},
  learn:{n:'学び',i:'📖',c:'#4a9ee0',st:'mind'},
- habit:{n:'習慣',i:'🛡',c:'#d9a441',st:'keep'},
+ habit:{n:'習慣',i:'🛡',c:'#ff7a1a',st:'keep'},
  work :{n:'任務',i:'🏢',c:'#8a8f9c',st:'life'},
  life :{n:'生活',i:'🏠',c:'#5fbf7f',st:'life'},
  rest :{n:'回復',i:'😴',c:'#9a7fd0',st:'heart'},
- meal :{n:'食事',i:'🍽',c:'#e8a13a',st:'body'},
+ meal :{n:'食事',i:'🍽',c:'#ff8a3a',st:'body'},
  bansho:{n:'板書',i:'📚',c:'#7fc4c4',st:'mind'},
  cheat:{n:'サボり枠',i:'🎁',c:'#e08ab0',st:'heart'}
 };
@@ -1065,6 +1081,19 @@ function renderHead(){const L=levelInfo();
  document.getElementById('xpFill').style.width=Math.min(100,L.rest/L.need*100)+'%';
  renderGear();}
 
+/* ============ 🔥 習慣ごとの連続（同じ名前のクエストを◯にした回数。予定に入っていない日は数えない） ============ */
+function streakOf(t,k0){
+ const t0=dkey();let n=0,gap=0;
+ for(let i=0;i<400;i++){const k=addD(k0,-i),d=S.days[k];
+  const b=d&&(d.plan||[]).find(x=>x.t===t&&x.cat!=='work');
+  if(!b){if(++gap>30)break;continue;}gap=0;
+  if(b.st==='lo'||b.st==='hi'){n++;continue;}
+  if(k===t0&&b.st!=='skip')continue;   // 今日まだなら、昨日までの連続は消さない
+  break;}
+ return n;}
+function fireTag(b,k){if(b.cat==='work'||b.cat==='cheat')return '';const n=streakOf(b.t,k);
+ return n>=2?' <span class="fire">🔥'+n+'</span>':'';}
+
 /* ============ 今日 ============ */
 let tlOpen=false;
 /* ◯／◎／見送り。最高ラインを決めていないクエストは「できた」だけ */
@@ -1080,7 +1109,7 @@ function renderToday(){
  renderHl();
  renderCond();
  paintMemos();paintAutoRev();
- E('todayHead').innerHTML='<div class="row" style="margin-bottom:10px"><div><div style="font-size:19px;font-weight:700">'
+ E('todayHead').innerHTML='<div class="row" style="margin-bottom:10px"><div><div style="font-size:24px;font-weight:900;letter-spacing:-.5px">'
   +labelD(k)+'</div><div class="tiny">'+esc(S.boss.mid.n)+' へ向かう1日</div></div></div>';
 
  if(!d||!d.plan.length){
@@ -1106,11 +1135,11 @@ function renderToday(){
   const left=run?e-nm:s-nm, pct=run?(nm-s)/cur.m:0;
   const R=22,C=2*Math.PI*R;
   E('nowWrap').innerHTML='<div class="nowcard">'
-   +'<svg class="ring" viewBox="0 0 52 52"><circle cx="26" cy="26" r="'+R+'" fill="none" stroke="#2a3040" stroke-width="4"/>'
+   +'<svg class="ring" viewBox="0 0 52 52"><circle cx="26" cy="26" r="'+R+'" fill="none" stroke="#2c2c31" stroke-width="4"/>'
    +'<circle cx="26" cy="26" r="'+R+'" fill="none" stroke="'+CATS[cur.cat].c+'" stroke-width="4" stroke-linecap="round" '
    +'stroke-dasharray="'+C+'" stroke-dashoffset="'+(C*(1-pct))+'" transform="rotate(-90 26 26)"/></svg>'
    +'<div class="nowlabel">'+(run?'NOW':'つぎ')+'</div>'
-   +'<div class="nowtitle">'+CATS[cur.cat].i+' '+(cur.hl?'✦ ':'')+esc(cur.t)+'</div>'
+   +'<div class="nowtitle">'+CATS[cur.cat].i+' '+(cur.hl?'✦ ':'')+esc(cur.t)+fireTag(cur,k)+'</div>'
    +'<div class="nowtime">'+cur.s+'–'+mh(e)+'　'+(run?'のこり '+left+'分':(left>0?'あと '+left+'分ではじまる':'開始時刻をすぎている'))+'</div>'
    +'<div class="lines">'
    +(cur.lo?'<div class="line lo"><b>最低</b><span>'+esc(cur.lo)+'</span></div>':'')
@@ -1131,9 +1160,9 @@ function renderToday(){
   const cls=['box',isNow?'now':'',b.st==='lo'||b.st==='hi'?'done':'',b.st==='skip'?'skip':''].join(' ');
   return '<div class="'+cls+'"><div class="t">'+b.s+'</div><div class="dot"></div>'
    +'<div class="bx" style="border-left-color:'+CATS[b.cat].c+'">'
-   +'<div class="h"><span>'+CATS[b.cat].i+'</span><span class="nm">'+(b.hl?'✦ ':'')+esc(b.t)+'</span><span class="du">'+b.m+'分</span></div>'
+   +'<div class="h"><span>'+CATS[b.cat].i+'</span><span class="nm">'+(b.hl?'✦ ':'')+esc(b.t)+fireTag(b,k)+'</span><span class="du">'+b.m+'分</span></div>'
    +(b.cat==='meal'?(function(){const t=mealTotal(k),T=effT();
-      return '<div class="sub" style="color:#e8c07a">'+Math.round(t.kcal)+' / '+T.kcal+' kcal ・ P'+r1(t.p)+'/'+T.p+'</div>';})()
+      return '<div class="sub" style="color:#ffb27a">'+Math.round(t.kcal)+' / '+T.kcal+' kcal ・ P'+r1(t.p)+'/'+T.p+'</div>';})()
      :(b.lo?'<div class="sub">最低：'+esc(b.lo)+'</div>':''))
    +actBtns(b)
    +'</div></div>';}).join('')+'</div>'
@@ -1141,7 +1170,7 @@ function renderToday(){
 
  const ys=dayStats(addD(k,-1));
  E('recoverWrap').innerHTML=(ys&&ys.done===0&&done===0)
-  ?'<div class="card" style="border-color:#5a4526;background:#1e1a12">'
+  ?'<div class="card" style="border-color:#6b3a14;background:#1e1a12">'
    +'<div style="font-weight:700;font-size:14px">🔥 立て直しの合図</div>'
    +'<div class="tiny" style="margin:6px 0 10px">昨日はゼロだった。責めるところじゃない。復帰の速さだけが指標。<br>2分で終わる1個を、いま置く。</div>'
    +'<button class="btn sm wide" onclick="quickRecover()">＋ 2分クエストを置く</button></div>'
@@ -1157,7 +1186,8 @@ function mark(id,st){
  b.st=st;
  if(st==='lo'||st==='hi'){const g=st==='hi'?16:10;b.xp=g;addXp(g,b.cat);
   if(b.cat==='train'&&before!=='lo'&&before!=='hi')setTimeout(chargeHook,0);
-  toast(st==='hi'?'◎ 最高ライン ＋16 EXP':(b.hi?'◯ 最低ライン ＋10 EXP':'◯ できた ＋10 EXP'));
+  const sk=b.cat==='cheat'?0:streakOf(b.t,k);
+  toast((sk>=2?'🔥'+sk+'回連続　':'')+(st==='hi'?'◎ 最高ライン ＋16 EXP':(b.hi?'◯ 最低ライン ＋10 EXP':'◯ できた ＋10 EXP')));
  }
  syncCatBoost(d);
  save();renderAll();gasAuto(k);
@@ -1203,7 +1233,7 @@ function renderPlan(){
  document.getElementById('planTl').innerHTML=d.plan.length?('<div class="tl">'+d.plan.map((b,i)=>
   '<div class="box"><div class="t">'+b.s+'</div><div class="dot"></div>'
   +'<div class="bx" style="border-left-color:'+CATS[b.cat].c+'" onclick="openBox('+i+')">'
-  +'<div class="h"><span>'+CATS[b.cat].i+'</span><span class="nm">'+(b.hl?'✦ ':'')+esc(b.t)+'</span><span class="du">'+b.m+'分</span></div>'
+  +'<div class="h"><span>'+CATS[b.cat].i+'</span><span class="nm">'+(b.hl?'✦ ':'')+esc(b.t)+fireTag(b,k)+'</span><span class="du">'+b.m+'分</span></div>'
   +(b.lo?'<div class="sub">最低：'+esc(b.lo)+'</div>':'')
   +(b.ifthen?'<div class="sub" style="color:#c7a8d6">if-then：'+esc(b.ifthen)+'</div>':'')
   +'</div></div>').join('')+'</div>')
@@ -1260,10 +1290,42 @@ function renderChar(){
  const keys=Object.keys(STATS), vals=keys.map(k=>S.stats[k]||0), mx=Math.max(50,...vals);
  document.getElementById('statList').innerHTML=keys.map(k=>{
   const v=S.stats[k]||0;
-  return '<div class="sitem"><div class="row"><span>'+STATS[k].n+'</span><span class="sp"></span><span class="tiny">'+v+'</span></div>'
-   +'<div class="sb"><i style="width:'+(v/mx*100)+'%;background:'+STATS[k].c+'"></i></div></div>';}).join('');
+  const wk=statWeek(k);
+  return '<div class="sitem"><div class="row" style="align-items:flex-end"><span style="font-weight:800">'+STATS[k].n+'</span><span class="sp"></span><span class="sv">'+v+(wk?'<small>▲'+wk+'</small>':'')+'</span></div>'
+   +'<div class="sb"><i style="width:'+(v/mx*100)+'%;background:'+STATS[k].c+'"></i></div></div>';}).join('')
+  +'<div class="tiny" style="margin-top:8px">▲＝この7日でクエストから増えた分</div>';
+ document.getElementById('baBox').innerHTML=beforeAfter();
 
 }
+
+function statWeek(st){const t=dkey();let n=0;
+ for(let i=0;i<7;i++){const d=S.days[addD(t,-i)];if(!d)continue;
+  (d.plan||[]).forEach(b=>{if((b.st==='lo'||b.st==='hi')&&CATS[b.cat]&&CATS[b.cat].st===st)n+=b.xp||0;});}
+ return n;}
+function beforeAfter(){
+ const ks=Object.keys(S.days).filter(k=>dayStats(k)).sort(),bd=B().days;
+ const wk=Object.keys(bd).filter(k=>typeof bd[k].w==='number').sort(),fk=wk.filter(k=>typeof bd[k].fat==='number');
+ if(!ks.length&&!wk.length)return '<div class="tiny">まだ記録がない。1日使うと、ここに1日目が残る。</div>';
+ const avg=(a,f)=>{const v=a.map(f).filter(x=>typeof x==='number');return v.length?v.reduce((x,y)=>x+y,0)/v.length:null;};
+ const first=ks.slice(0,7),last=ks.slice(-7),rows=[],md=k=>k.slice(5).replace('-','/');
+ // good: 'up'＝増えるほど良い／'down'＝減るほど良い
+ const row=(l,a,b,u,good,dg,from)=>{if(a===null||b===null)return;
+  const f=Math.pow(10,dg),d=Math.round((b-a)*f)/f,cls=d===0?'eq':((d>0)===(good==='up')?'up':'dn');
+  rows.push('<div><div class="l">'+l+'</div><div class="n">'+b.toFixed(dg)+'<span style="font-size:12px;font-weight:700">'+u+'</span></div>'
+   +'<div class="d '+cls+'">'+(d>0?'＋':d<0?'－':'±')+Math.abs(d).toFixed(dg)+u+'</div>'
+   +'<div class="f">'+from+'は '+a.toFixed(dg)+u+'</div></div>');};
+ if(wk.length>1)row('体重',bd[wk[0]].w,bd[wk[wk.length-1]].w,'kg','down',1,md(wk[0]));
+ if(fk.length>1)row('体脂肪率',bd[fk[0]].fat,bd[fk[fk.length-1]].fat,'%','down',1,md(fk[0]));
+ if(ks.length>=8){
+  row('実行率（7日平均）',avg(first,k=>dayStats(k).rate*100),avg(last,k=>dayStats(k).rate*100),'%','up',0,'最初の7日');
+  row('MP（7日平均）',avg(first,k=>effMP(S.days[k])),avg(last,k=>effMP(S.days[k])),'','up',0,'最初の7日');
+  row('HP（7日平均）',avg(first,k=>effHP(S.days[k])),avg(last,k=>effHP(S.days[k])),'','up',0,'最初の7日');}
+ const n=ks.length?Math.round((dObj(dkey())-dObj(ks[0]))/86400000)+1:0;
+ return (ks.length?'<div class="row" style="align-items:flex-end;margin-bottom:10px"><div><div class="tiny">1日目 '+ks[0].replace(/-/g,'/')+'</div>'
+   +'<div class="sv">'+n+'<span style="font-size:12px;font-weight:700"> 日目</span></div></div><span class="sp"></span>'
+   +'<div style="text-align:right"><div class="tiny">作戦を立てた日</div><div class="sv">'+ks.length+'<span style="font-size:12px;font-weight:700"> 日</span></div></div></div>':'')
+  +(rows.length?'<div class="ba">'+rows.join('')+'</div>':'')
+  +(ks.length<8?'<div class="tiny" style="margin-top:8px">実行率・HP・MPの比較は、作戦を立てた日が8日たまると出る。</div>':'');}
 
 /* ============ 記録 ============ */
 function renderLog(){
@@ -1274,8 +1336,8 @@ function renderLog(){
  for(let i=0;i<28;i++){
   const k=addD(start,i), st=dayStats(k), dt=dObj(k);
   const a=st?0.12+st.rate*0.8:0.06;
-  const bg=st&&st.done?'rgba(217,164,65,'+a+')':'#161a24';
-  const bd=st&&st.eve?'#d9a441':'#202634';
+  const bg=st&&st.done?'rgba(255,122,26,'+a+')':'#18181b';
+  const bd=st&&st.eve?'#ff7a1a':'#232327';
   const isT=k===today;
   cells+='<div class="gcell" style="background:'+bg+';border-color:'+bd+';'+(isT?'box-shadow:0 0 0 2px #4a9ee0;':'')+'">'+dt.getDate()+(hlOk(k)===true?'<i class="hlm">✦</i>':'')+'</div>';}
  document.getElementById('calGrid').innerHTML=cells;
@@ -1442,12 +1504,12 @@ function renderWGraph(){
  const W=320,H=110,P=8;
  const x=i=>P+(i/20)*(W-P*2), y=w=>P+(1-(w-mn)/(mx-mn))*(H-P*2);
  const path=pts.map((p,k)=>(k?'L':'M')+x(p.i).toFixed(1)+','+y(p.w).toFixed(1)).join('');
- const dots=pts.map(p=>'<circle cx="'+x(p.i).toFixed(1)+'" cy="'+y(p.w).toFixed(1)+'" r="2.5" fill="#d9a441"/>').join('');
+ const dots=pts.map(p=>'<circle cx="'+x(p.i).toFixed(1)+'" cy="'+y(p.w).toFixed(1)+'" r="2.5" fill="#ff7a1a"/>').join('');
  const dl=(ws[ws.length-1]-ws[0]).toFixed(1);
  const fs=pts.filter(p=>typeof p.f==='number');
  el.innerHTML='<div style="font-weight:700;font-size:14px">🎉 開封：体重の21日間</div>'
   +'<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto;margin-top:8px"><path d="'+path
-  +'" fill="none" stroke="#d9a441" stroke-width="2" stroke-linejoin="round"/>'+dots+'</svg>'
+  +'" fill="none" stroke="#ff7a1a" stroke-width="2" stroke-linejoin="round"/>'+dots+'</svg>'
   +'<div class="tiny" style="margin-top:6px">初日 '+ws[0]+'kg → 最新 '+ws[ws.length-1]+'kg（'+(dl>0?'+':'')+dl+'kg）。'
   +(fs.length>=2?'体脂肪率は '+fs[0].f+'% → '+fs[fs.length-1].f+'%。':'')
   +'<br>この21日であなたが積んだのは、この線ではなく記録という行動そのもの。</div>';}
@@ -1664,7 +1726,7 @@ function renderMeal(){
  document.getElementById('kcalLb').textContent=
   Math.round(t.kcal)+' / '+T.kcal+' kcal　'+(rest>=0?'のこり '+Math.round(rest):'超過 '+Math.round(-rest));
 
- document.getElementById('lanes').innerHTML=[['p','P',CATS.train.c],['f','F','#d9a441'],['c','C','#4a9ee0']]
+ document.getElementById('lanes').innerHTML=[['p','P',CATS.train.c],['f','F','#ff7a1a'],['c','C','#4a9ee0']]
   .map(x=>{const v=t[x[0]],g=T[x[0]]||1,rr=v/g;
    const fillH=Math.min(100,rr*100), over=rr>1?Math.min(40,(rr-1)*100):0;
    const oc=x[0]==='p'?'95,191,127':'224,87,74';
@@ -1687,7 +1749,7 @@ function renderMeal(){
   +'<div class="tiny">'+j.detail+'</div></div></div>';
  const pb=pBasis();
  const pbEl=document.getElementById('pBasis');
- pbEl.innerHTML=pb?'<span style="color:#e8c07a">⚖️ '+esc(pb)+'</span>':'';
+ pbEl.innerHTML=pb?'<span style="color:#ffb27a">⚖️ '+esc(pb)+'</span>':'';
  pbEl.style.marginBottom=pb?'6px':'0';
  renderDryToday();renderBoard21();
  document.getElementById('btnCloseMeal').textContent=
